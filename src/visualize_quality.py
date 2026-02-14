@@ -1,12 +1,19 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from helpers import load_data, filter_countries_by_sample_count, ensure_output_directory
+import os
+from helpers import load_data, filter_countries_by_sample_count, get_project_root
 
-def create_country_quality_chart(df, output_file='../output/country_quality_chart.png'):
+def create_country_quality_chart(df, output_file=None):
     """Create horizontal bar chart showing average total score by country."""
     
+    # Set default output path if not provided
+    if output_file is None:
+        project_root = get_project_root()
+        output_file = os.path.join(project_root, 'output', 'country_quality_chart.png')
+    
     # Ensure output directory exists
-    ensure_output_directory()
+    output_dir = os.path.dirname(output_file)
+    os.makedirs(output_dir, exist_ok=True)
     
     # Filter out countries with less than 2 samples
     df, filter_stats = filter_countries_by_sample_count(df)

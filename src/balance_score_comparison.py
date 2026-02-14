@@ -24,9 +24,7 @@ def plot_balance_score_comparison(df, output_file=None):
     # Set default output path if not provided
     if output_file is None:
         project_root = get_project_root()
-        output_file = os.path.join(
-            project_root, "output", "balance_score_comparison_radar.png"
-        )
+        output_file = os.path.join(project_root, "output", "balance_score_comparison_radar.png")
 
     # Ensure output directory exists
     output_dir = os.path.dirname(output_file)
@@ -122,12 +120,11 @@ def plot_balance_score_comparison(df, output_file=None):
 
     # Title
     title_text = "Coffee Comparison by Balance Score\n"
-    title_text += "Attributes: Aroma, Flavor, Aftertaste, Acidity, Body"
 
     ax.set_title(title_text, size=14, weight="bold", pad=30)
 
     # Legend
-    ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.1), fontsize=11)
+    ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.1), fontsize=12)
 
     # Tight layout
     plt.tight_layout()
@@ -202,7 +199,9 @@ def plot_balance_score_comparison(df, output_file=None):
     print(f"  Highest: {highest_balance_coffee['Data.Scores.Balance']:.2f}")
     print(f"  Middle:  {middle_balance_coffee['Data.Scores.Balance']:.2f}")
     print(f"  Lowest:  {lowest_balance_coffee['Data.Scores.Balance']:.2f}")
-    print(f"  Range:   {highest_balance_coffee['Data.Scores.Balance'] - lowest_balance_coffee['Data.Scores.Balance']:.2f}")
+    print(
+        f"  Range:   {highest_balance_coffee['Data.Scores.Balance'] - lowest_balance_coffee['Data.Scores.Balance']:.2f}"
+    )
 
     print("\n" + "=" * 80)
 
