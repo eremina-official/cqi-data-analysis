@@ -7,6 +7,7 @@ A comprehensive Python-based analysis of coffee quality metrics across different
 ```
 gh-copilot-cli/
 ├── src/                          # Python analysis scripts
+│   ├── helpers.py               # Reusable helper functions
 │   ├── analyze_coffee.py         # Basic coffee data analysis
 │   ├── altitude_analysis.py      # Altitude impact on coffee quality
 │   ├── country_acidity_analysis.py
@@ -57,6 +58,9 @@ python top5_countries_quality.py   # Generate top 5 countries chart
 
 ## Analysis Modules
 
+### Core Utilities
+- **helpers.py**: Shared functions for data loading, filtering, and output management
+
 ### Basic Analysis
 - **analyze_coffee.py**: Overview of dataset, quality metrics, species types, and temporal trends
 
@@ -73,13 +77,18 @@ python top5_countries_quality.py   # Generate top 5 countries chart
 - **visualize_quality.py**: Horizontal bar chart of all countries by quality score
 - **top5_countries_quality.py**: Focused chart of top 5 producing countries
 
-## Key Findings
+## Code Organization
 
-- **Data Quality**: Only countries with 2+ samples are included in analysis
-- **Quality Metrics**: Analysis covers aroma, flavor, acidity, body, balance, and overall scores
-- **Geographic Impact**: Country of origin significantly influences coffee characteristics
-- **Processing Methods**: Different techniques affect final quality profile
-- **Altitude Correlation**: Higher altitude farms show impact on acidity and flavor development
+### Helpers Module (`helpers.py`)
+The project uses a centralized helpers module to reduce code duplication:
+
+- `load_data()` - Load coffee dataset from CSV
+- `filter_countries_by_sample_count()` - Filter countries by minimum samples
+- `print_filtering_summary()` - Display filtering statistics
+- `get_quality_attributes()` - Get list of quality metrics
+- `ensure_output_directory()` - Create output directory if needed
+
+This modular approach makes the codebase more maintainable and consistent.
 
 ## Dataset
 
