@@ -1,10 +1,7 @@
 import pandas as pd
 import numpy as np
 from scipy import stats
-
-def load_data(filepath='../data/coffee.csv'):
-    """Load coffee data from CSV file."""
-    return pd.read_csv(filepath)
+from helpers import load_data, filter_countries_by_sample_count, print_filtering_summary
 
 def country_acidity_correlation(df):
     """Analyze correlation between Country and Acidity score."""
@@ -14,18 +11,8 @@ def country_acidity_correlation(df):
     print("=" * 80)
     
     # Filter out countries with less than 2 samples
-    country_counts = df['Location.Country'].value_counts()
-    valid_countries = country_counts[country_counts >= 2].index
-    df_filtered = df[df['Location.Country'].isin(valid_countries)].copy()
-    
-    print(f"\nData Filtering:")
-    print(f"  Original records:        {len(df)}")
-    print(f"  Records after filtering: {len(df_filtered)}")
-    print(f"  Countries removed:       {len(country_counts) - len(valid_countries)}")
-    print(f"  Countries analyzed:      {len(valid_countries)}")
-    
-    # Use filtered data for analysis
-    df = df_filtered
+    df, filter_stats = filter_countries_by_sample_count(df)
+    print_filtering_summary(filter_stats)
     
     # Basic statistics
     print("\n--- OVERALL ACIDITY SCORE STATISTICS ---")

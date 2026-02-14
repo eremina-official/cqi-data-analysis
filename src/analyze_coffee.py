@@ -1,9 +1,6 @@
 import pandas as pd
 import numpy as np
-
-def load_data(filepath='../data/coffee.csv'):
-    """Load coffee data from CSV file."""
-    return pd.read_csv(filepath)
+from helpers import load_data, filter_countries_by_sample_count, print_filtering_summary, get_quality_attributes
 
 def basic_analysis(df):
     """Perform basic data analysis on coffee dataset."""

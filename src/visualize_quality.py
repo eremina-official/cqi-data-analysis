@@ -1,20 +1,17 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-
-def load_data(filepath='../data/coffee.csv'):
-    """Load coffee data from CSV file."""
-    return pd.read_csv(filepath)
+from helpers import load_data, filter_countries_by_sample_count, ensure_output_directory
 
 def create_country_quality_chart(df, output_file='../output/country_quality_chart.png'):
     """Create horizontal bar chart showing average total score by country."""
     
-    # Filter out countries with less than 2 samples
-    country_counts = df['Location.Country'].value_counts()
-    valid_countries = country_counts[country_counts >= 2].index
-    df_filtered = df[df['Location.Country'].isin(valid_countries)].copy()
+    # Ensure output directory exists
+    ensure_output_directory()
     
+    # Filter out countries with less than 2 samples
+    df, filter_stats = filter_countries_by_sample_count(df)
     # Calculate average total score by country
-    country_scores = df_filtered.groupby('Location.Country')['Data.Scores.Total'].mean().sort_values(ascending=True)
+    country_scores = df.groupby('Location.Country')['Data.Scores.Total'].mean().sort_values(ascending=True)
     
     # Create figure and axis
     fig, ax = plt.subplots(figsize=(12, 10))

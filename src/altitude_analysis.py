@@ -1,9 +1,6 @@
 import pandas as pd
 import numpy as np
-
-def load_data(filepath='../data/coffee.csv'):
-    """Load coffee data from CSV file."""
-    return pd.read_csv(filepath)
+from helpers import load_data, filter_countries_by_sample_count, print_filtering_summary, ensure_output_directory
 
 def altitude_quality_analysis(df):
     """Analyze how farm altitude affects coffee quality."""
@@ -12,8 +9,9 @@ def altitude_quality_analysis(df):
     print("ALTITUDE IMPACT ON COFFEE QUALITY ANALYSIS")
     print("=" * 80)
     
-    # Filter out rows where altitude is 0 (missing or unknown data)
-    df_valid = df[df['Location.Altitude.Average'] > 0].copy()
+    # Filter out countries with less than 2 samples
+    df, filter_stats = filter_countries_by_sample_count(df)
+    print_filtering_summary(filter_stats)
     
     print(f"\nDataset Summary:")
     print(f"  Total records: {len(df)}")

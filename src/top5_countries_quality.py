@@ -1,20 +1,18 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-
-def load_data(filepath='../data/coffee.csv'):
-    """Load coffee data from CSV file."""
-    return pd.read_csv(filepath)
+from helpers import load_data, filter_countries_by_sample_count, ensure_output_directory
 
 def create_top5_country_chart(df, output_file='../output/top5_countries_quality_chart.png'):
     """Create horizontal bar chart showing top 5 countries by average total score."""
     
+    # Ensure output directory exists
+    ensure_output_directory()
+    
     # Filter out countries with less than 2 samples
-    country_counts = df['Location.Country'].value_counts()
-    valid_countries = country_counts[country_counts >= 2].index
-    df_filtered = df[df['Location.Country'].isin(valid_countries)].copy()
+    df, filter_stats = filter_countries_by_sample_count(df)
     
     # Calculate average total score by country and get top 5
-    country_scores = df_filtered.groupby('Location.Country')['Data.Scores.Total'].mean().sort_values(ascending=False)
+    country_scores = df.groupby('Location.Country')['Data.Scores.Total'].mean().sort_values(ascending=False)
     top_5_scores = country_scores.head(5).sort_values(ascending=True)
     
     # Create figure and axis with larger size
@@ -60,7 +58,7 @@ def create_top5_country_chart(df, output_file='../output/top5_countries_quality_
     print("=" * 70)
     
     for idx, (country, score) in enumerate(top_5_scores.sort_values(ascending=False).items(), 1):
-        country_data = df_filtered[df_filtered['Location.Country'] == country]
+        country_data = df[df['Location.Country'] == country]
         sample_count = len(country_data)
         
         avg_aroma = country_data['Data.Scores.Aroma'].mean()
