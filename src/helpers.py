@@ -3,17 +3,49 @@
 import pandas as pd
 import os
 
-def load_data(filepath='../data/coffee.csv'):
+def get_project_root():
     """
-    Load coffee data from CSV file.
+    Get the project root directory.
+    
+    Returns:
+        str: Absolute path to project root
+    """
+    # Get the directory of this file (src/)
+    src_dir = os.path.dirname(os.path.abspath(__file__))
+    # Go up one level to project root
+    return os.path.dirname(src_dir)
+
+
+def load_data(filepath=None):
+    """
+    Load coffee data from CSV file and normalize country names.
     
     Args:
-        filepath (str): Path to coffee.csv file
+        filepath (str): Path to coffee.csv file. If None, uses default project path.
         
     Returns:
-        pd.DataFrame: Loaded coffee dataset
+        pd.DataFrame: Loaded coffee dataset with normalized country names
+        
+    Raises:
+        FileNotFoundError: If data file cannot be found
     """
-    return pd.read_csv(filepath)
+    if filepath is None:
+        # Build path relative to project root
+        project_root = get_project_root()
+        filepath = os.path.join(project_root, 'data', 'coffee.csv')
+    
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(f"Data file not found: {filepath}")
+    
+    df = pd.read_csv(filepath)
+    
+    # Normalize country names
+    country_mapping = {
+        'Tanzania, United Republic Of': 'Tanzania',
+    }
+    df['Location.Country'] = df['Location.Country'].replace(country_mapping)
+    
+    return df
 
 
 def filter_countries_by_sample_count(df, min_samples=2):
@@ -78,11 +110,16 @@ def get_quality_attributes():
     ]
 
 
-def ensure_output_directory(output_dir='../output'):
+def ensure_output_directory(output_dir=None):
     """
     Ensure output directory exists.
     
     Args:
-        output_dir (str): Path to output directory
+        output_dir (str): Path to output directory. If None, uses default project path.
     """
+    if output_dir is None:
+        # Build path relative to project root
+        project_root = get_project_root()
+        output_dir = os.path.join(project_root, 'output')
+    
     os.makedirs(output_dir, exist_ok=True)
