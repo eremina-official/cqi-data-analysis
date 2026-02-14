@@ -1,4 +1,3 @@
-import pandas as pd
 import matplotlib.pyplot as plt
 import os
 from helpers import load_data, filter_countries_by_sample_count, get_project_root
@@ -15,9 +14,7 @@ def create_top5_balance_score_chart(df, output_file=None):
     # Set default output path if not provided
     if output_file is None:
         project_root = get_project_root()
-        output_file = os.path.join(
-            project_root, "output", "top5_countries_balance_score.png"
-        )
+        output_file = os.path.join(project_root, "output", "top5_countries_balance_score.png")
 
     # Ensure output directory exists
     output_dir = os.path.dirname(output_file)
@@ -28,27 +25,25 @@ def create_top5_balance_score_chart(df, output_file=None):
 
     # Calculate average balance score by country and get top 5
     country_balance = (
-        df.groupby("Location.Country")["Data.Scores.Balance"]
-        .mean()
-        .sort_values(ascending=False)
+        df.groupby("Location.Country")["Data.Scores.Balance"].mean().sort_values(ascending=False)
     )
     top_5_balance = country_balance.head(5).sort_values(ascending=True)
 
     # Create figure and axis with larger size
     fig, ax = plt.subplots(figsize=(10, 6))
 
-    # Create horizontal bar chart with gradient colors
-    colors = ["#2ecc71", "#27ae60", "#229954", "#1e8449", "#186a3b"]
+    # Create horizontal bar chart with gradient colors (shades of blue)
+    colors = ["#3498db", "#2980b9", "#2471a3", "#1f618d", "#154360"]
     bars = ax.barh(
         top_5_balance.index,
         top_5_balance.values,
         color=colors,
-        edgecolor="darkgreen",
+        edgecolor="darkblue",
         linewidth=2.5,
         alpha=0.9,
     )
 
-    # Add value labels on the bars
+    # Add value labels on the bars (black color)
     for i, (country, score) in enumerate(top_5_balance.items()):
         ax.text(
             score - 0.15,
@@ -57,7 +52,7 @@ def create_top5_balance_score_chart(df, output_file=None):
             va="center",
             fontsize=12,
             fontweight="bold",
-            color="white",
+            color="black",
         )
 
     # Customize the chart
