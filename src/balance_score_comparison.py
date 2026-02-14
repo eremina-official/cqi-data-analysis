@@ -32,17 +32,16 @@ def plot_balance_score_comparison(df, output_file=None):
     output_dir = os.path.dirname(output_file)
     os.makedirs(output_dir, exist_ok=True)
 
-    # Define attributes
+    # Define attributes (excluding total score)
     attributes = [
         "Data.Scores.Aroma",
         "Data.Scores.Flavor",
         "Data.Scores.Aftertaste",
         "Data.Scores.Acidity",
         "Data.Scores.Body",
-        "Data.Scores.Total",
     ]
 
-    attribute_labels = ["Aroma", "Flavor", "Aftertaste", "Acidity", "Body", "Total Score"]
+    attribute_labels = ["Aroma", "Flavor", "Aftertaste", "Acidity", "Body"]
 
     # Filter out coffees with zero values in quality attributes
     df_valid = df[(df[attributes] > 0).all(axis=1)].copy()
@@ -123,7 +122,7 @@ def plot_balance_score_comparison(df, output_file=None):
 
     # Title
     title_text = "Coffee Comparison by Balance Score\n"
-    title_text += "Attributes: Aroma, Flavor, Aftertaste, Acidity, Body, Total Score"
+    title_text += "Attributes: Aroma, Flavor, Aftertaste, Acidity, Body"
 
     ax.set_title(title_text, size=14, weight="bold", pad=30)
 
