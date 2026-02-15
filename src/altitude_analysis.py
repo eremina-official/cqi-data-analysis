@@ -16,6 +16,11 @@ def altitude_quality_analysis(df):
 
     # Filter out countries with less than 2 samples
     df, filter_stats = filter_countries_by_sample_count(df)
+    # df_valid = df[
+    #     df["Location.Altitude.Average"].notna()
+    # ].copy()  # Only records with valid altitude
+    df_valid = df.query("`Location.Altitude.Average` != 0")
+
     print_filtering_summary(filter_stats)
 
     print(f"\nDataset Summary:")

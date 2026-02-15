@@ -46,7 +46,7 @@ def create_top5_balance_score_chart(df, output_file=None):
     # Add value labels on the bars (black color)
     for i, (country, score) in enumerate(top_5_balance.items()):
         ax.text(
-            score - 0.15,
+            score + 0.2,
             i,
             f"{score:.2f}",
             va="center",

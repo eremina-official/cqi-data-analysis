@@ -20,8 +20,15 @@ def basic_analysis(df):
     print("\n--- KEY STATISTICS ---")
     print(f"Countries: {df['Location.Country'].nunique()}")
     print(f"Years covered: {df['Year'].min()} - {df['Year'].max()}")
-    print(f"Species types: {df['Data.Type.Species'].nunique()}")
     print(f"Varieties: {df['Data.Type.Variety'].nunique()}")
+    print(f"Samples: {len(df)}")
+    print(
+        f"""Characteristics: Aroma, Flavor, Aftertaste,
+                 Acidity, Body, Balance,
+                 Uniformity, Sweetness, Total Score
+    """
+    )
+    print(f"Species types: {df['Data.Type.Species'].nunique()}")
 
     # Missing data
     print("\n--- MISSING DATA SUMMARY ---")
