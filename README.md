@@ -1,6 +1,6 @@
 # Coffee Data Analysis Project
 
-A comprehensive Python-based analysis of coffee quality metrics across different countries, regions, and growing conditions.
+A Python-based analysis of coffee quality metrics across different countries, regions, and growing conditions. Data source: Coffee Quality Institute (CQI) dataset.
 
 ## Project Structure
 
